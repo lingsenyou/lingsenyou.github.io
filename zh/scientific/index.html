@@ -35,7 +35,7 @@
       "about": { "@id": "https://lingsenyou.com/#person" },
       "mainEntity": { "@id": "https://lingsenyou.com/#person" },
       "inLanguage": "zh-CN",
-      "dateModified": "2026-11-24"
+      "dateModified": "2026-12-01"
     },
     {
       "@type": "Person",
@@ -49,6 +49,12 @@
         "@type": "MedicalOrganization",
         "name": "复旦大学附属中山医院",
         "alternateName": "Zhongshan Hospital, Fudan University"
+      },
+      "affiliation": {
+        "@type": "Organization",
+        "name": "泛血管介入复杂系统基础科学中心",
+        "alternateName": "国家自然科学基金委员会“泛血管介入复杂系统”基础科学中心",
+        "url": "https://nbsc-panvascular.org/"
       },
       "url": "https://lingsenyou.com/",
       "mainEntityOfPage": "https://lingsenyou.com/",
@@ -159,6 +165,8 @@
   .role b{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--artery);flex:none;width:74px;padding-top:2px}
   .role span{color:var(--ink-soft)}
   .role span i{font-style:normal;color:var(--ink);font-weight:600}
+  .ov p a,.role a{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+  .ov p a:hover,.role a:hover,.role a:hover i{color:var(--artery)}
 
   /* idea band */
   .idea{background:var(--deep-2);color:#fff;border-radius:16px;padding:clamp(24px,3.4vw,38px);position:relative;overflow:hidden}
@@ -301,7 +309,7 @@
       <div>
         <p>
           我是<strong>游凌森（Lingsen You）</strong>，<strong>复旦大学附属中山医院心内科医师、介入心脏病学医师及研究人员</strong>，
-          在中国科学院院士<strong>葛均波教授</strong>领导下，担任泛血管介入复杂系统国家基础科学中心<strong>科研秘书</strong>，
+          在中国科学院院士<strong>葛均波教授</strong>领导下，担任<a href="https://nbsc-panvascular.org/" target="_blank" rel="noopener">泛血管介入复杂系统基础科学中心</a><strong>科研秘书</strong>，
           同时担任<strong>CCI 中国心血管医生创新俱乐部执委</strong>。
         </p>
         <p>
@@ -316,7 +324,7 @@
         </p>
         <div class="roles">
           <div class="role"><b>临床</b><span><i>复旦大学附属中山医院</i>心内科医师、介入心脏病学医师</span></div>
-          <div class="role"><b>科学中心</b><span><i>泛血管介入复杂系统国家基础科学中心</i>科研秘书</span></div>
+          <div class="role"><b>科学中心</b><span><a href="https://nbsc-panvascular.org/" target="_blank" rel="noopener"><i>泛血管介入复杂系统基础科学中心</i></a>科研秘书</span></div>
           <div class="role"><b>CCI</b><span><i>中国心血管医生创新俱乐部</i>执委</span></div>
           <div class="role"><b>学术称号</b><span lang="zh-Hans" translate="no"><i>上海科学智能研究院</i>星河学者</span></div>
           <div class="role"><b>临床试验</b><span>参与中国首款全生物可吸收冠状动脉支架 <i>XINSORB</i> 的临床研究</span></div>
@@ -526,6 +534,7 @@
     <span>&copy; 2026 游凌森（Lingsen You）· 中国上海</span>
     <span class="fmail">
       <a href="/zh/">游凌森主页：完整简历与论文</a>
+      <a href="https://nbsc-panvascular.org/" target="_blank" rel="noopener">泛血管介入复杂系统基础科学中心官网</a>
       <a href="/zh/panvascular/">科研雷达</a>
       <a href="/medeng/">本科生科研</a>
     </span>
