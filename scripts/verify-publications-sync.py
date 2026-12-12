@@ -115,7 +115,7 @@ def main():
         canonical_english = [c for c in now["/"].select(".pc-list > article.pub-card") if c.get("id") != NEW_ID]
         cards = [c for c in page.select(".pub-list.pc-list > article.pub-card.pub-item") if c.get("id") != NEW_ID]
         shown = [c.get("id") for c in page.select(".pub-list.pc-list > article.pub-card.pub-item")]
-        assert shown[0] == ACCEPTED and shown[1] == NEW_ID and shown[-1] == PREPRINT and len(shown) == 13, shown
+        assert shown[0] == ACCEPTED and shown[-2] == NEW_ID and shown[-1] == PREPRINT and len(shown) == 13, shown
         assert [c.get("id") for c in cards] == ids, (route, "identity/order")
         added = page.select_one(f"article#{NEW_ID}")
         assert added and NEW_DOI in links(added, route), route
