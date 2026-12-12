@@ -71,6 +71,70 @@
     }
   },
   {
+    "id": "paper-s44325-026-00168-9",
+    "status": "published",
+    "title": "Towards a self-optimising, closed-loop AI ecosystem for precision cardiovascular interventions: the SAFER framework",
+    "authors": [
+      "Lingsen You#*",
+      "Zeyang Zhang#",
+      "Yuheng Chen#",
+      "Xinyu Zhong#",
+      "Guanzhao Zhang#",
+      "Li Shen*",
+      "Junbo Ge*"
+    ],
+    "image": {
+      "src": "/safer-framework-fig1.jpg",
+      "srcset": "/assets/optimized/safer-framework-fig1-320.webp 320w, /assets/optimized/safer-framework-fig1-640.webp 640w",
+      "width": 1200,
+      "height": 1465
+    },
+    "url": "https://doi.org/10.1038/s44325-026-00168-9",
+    "pdf": "/pdfs/npj-cardiovascular-health-safer-2026.pdf",
+    "download": "npj-cardiovascular-health-safer-2026.pdf",
+    "en": {
+      "alt": "Figure 1 of the SAFER paper: system architecture and governance of the proposed closed-loop framework, with modules S, A, F, E and R",
+      "badges": [
+        {
+          "kind": "journal",
+          "label": "Nature Portfolio · npj Cardiovascular Health"
+        },
+        {
+          "kind": "status",
+          "label": "Published 2026"
+        }
+      ],
+      "summaryHtml": "SAFER is a testable research architecture for cardiovascular intervention connecting Smart biomaterials (S), Accurate lesion assessment (A), Feedback-guided robotic execution (F), Extended surveillance (E) and Refinement (R). The article distinguishes established evidence from investigational components and unvalidated interfaces, and states that the integrated framework remains unvalidated.",
+      "citation": "npj Cardiovascular Health · Perspective · Volume 3, Article 55 · Published online 12 December 2026",
+      "notesHtml": [
+        "# Equal contribution; * corresponding authors.",
+        "Open access."
+      ],
+      "identifierText": "DOI: 10.1038/s44325-026-00168-9"
+    },
+    "zh": {
+      "title": "迈向精准心血管介入的自优化闭环人工智能体系：SAFER框架",
+      "alt": "SAFER论文图1：所提出闭环框架的系统结构与治理，包含S、A、F、E、R五个模块",
+      "badges": [
+        {
+          "kind": "journal",
+          "label": "Nature 子刊 · npj Cardiovascular Health"
+        },
+        {
+          "kind": "status",
+          "label": "2026年发表"
+        }
+      ],
+      "summaryHtml": "SAFER是一套可检验的心血管介入研究架构，连接智能生物材料（S）、精准病变评估（A）、反馈引导的机器人执行（F）、延伸监测（E）与优化（R）。文章区分已有证据、尚在研究的组成部分和未经验证的接口，并写明这一整合框架尚未经过验证。",
+      "citation": "npj Cardiovascular Health · 观点文章 · 第3卷，文章55 · 2026年12月12日在线发表",
+      "notesHtml": [
+        "# 共同第一作者；* 通讯作者。",
+        "开放获取。"
+      ],
+      "identifierText": "DOI: 10.1038/s44325-026-00168-9"
+    }
+  },
+  {
     "id": "paper-ehag783",
     "status": "published",
     "title": "From Shanghai to the world: the Oriental Congress of Cardiology 20 years in",

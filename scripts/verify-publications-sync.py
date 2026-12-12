@@ -17,6 +17,25 @@ BASE = "https://lingsenyou.com"
 ROUTES = ("/", "/publications/", "/zh/", "/zh/publications/")
 ACCEPTED = "paper-gpnmb-restenosis"
 PREPRINT = "paper-2609-14709"
+NEW_ID = "paper-s44325-026-00168-9"
+NEW_DOI = "https://doi.org/10.1038/s44325-026-00168-9"
+
+
+def drop_new(graph):
+    """Ignore the SAFER paper when comparing the original 12 records with the baseline."""
+    cleaned = []
+    for node in json.loads(json.dumps(graph)):
+        if node.get("@id") == NEW_DOI:
+            continue
+        main = node.get("mainEntity")
+        if isinstance(main, dict) and main.get("@type") == "ItemList":
+            items = [it for it in main["itemListElement"] if it.get("item", {}).get("@id") != NEW_DOI]
+            for index, item in enumerate(items, 1):
+                item["position"] = index
+            main["itemListElement"] = items
+            main["numberOfItems"] = len(items)
+        cleaned.append(node)
+    return cleaned
 
 
 def load(route, ref=None):
@@ -93,10 +112,15 @@ def main():
     for route, page in now.items():
         zh = route.startswith("/zh/")
         home, listing = ("/zh/", "/zh/publications/") if zh else ("/", "/publications/")
-        canonical_english = now["/"].select(".pc-list > article.pub-card")
-        cards = page.select(".pub-list.pc-list > article.pub-card.pub-item")
-        assert [c.get("id") for c in cards] == ids and len(old_cards(page)) == len(cards), (route, "identity/order")
-        before_graph, new_graph = graph(old[route]), graph(page)
+        canonical_english = [c for c in now["/"].select(".pc-list > article.pub-card") if c.get("id") != NEW_ID]
+        cards = [c for c in page.select(".pub-list.pc-list > article.pub-card.pub-item") if c.get("id") != NEW_ID]
+        shown = [c.get("id") for c in page.select(".pub-list.pc-list > article.pub-card.pub-item")]
+        assert shown[0] == ACCEPTED and shown[1] == NEW_ID and shown[-1] == PREPRINT and len(shown) == 13, shown
+        assert [c.get("id") for c in cards] == ids, (route, "identity/order")
+        added = page.select_one(f"article#{NEW_ID}")
+        assert added and NEW_DOI in links(added, route), route
+        assert ("Nature Portfolio" if not zh else "Nature 子刊") in added.get_text(), route
+        before_graph, new_graph = graph(old[route]), drop_new(graph(page))
         for record in before_graph:
             # The old EN JSON-LD had a truncated/incorrect month for Research. The
             # Chinese record already carried the full date; all four should now agree.

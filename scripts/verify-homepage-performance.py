@@ -53,7 +53,7 @@ def main():
     args = parser.parse_args()
     source_html = (ROOT / "index.html").read_text(encoding="utf-8")
     page = Homepage(source_html)
-    assert len(page.images) == len(page.sources) == 12
+    assert len(page.images) == len(page.sources) == 13
     small_bytes = large_bytes = original_bytes = 0
     for image, source in zip(page.images, page.sources):
         original = ROOT / urlsplit(image["src"]).path.lstrip("/")
@@ -101,7 +101,7 @@ def main():
         assert rest.images == previous.images, "Image attributes changed outside publications"
         assert [i["src"].lstrip("/") for i in page.images] == [i["src"].lstrip("/") for i in Homepage(baseline_html).images]
         print("PASS: text, links and images outside publications and all original image fallbacks unchanged")
-    print("PASS: all 12 responsive image pairs, dimensions, priority and local downloads")
+    print("PASS: all 13 responsive image pairs, dimensions, priority and local downloads")
     print(f"Full image set: original={original_bytes:,} B; small={small_bytes:,} B; retina={large_bytes:,} B")
     print(f"Image payload savings: small={1-small_bytes/original_bytes:.1%}; retina={1-large_bytes/original_bytes:.1%}")
 
