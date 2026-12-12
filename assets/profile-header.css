@@ -39,6 +39,26 @@
   line-height: 1.65;
 }
 
+.profile-stat {
+  margin: 0 0 .85rem;
+  text-align: start;
+}
+
+.profile-stat strong {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 36px;
+  padding: .2rem .75rem;
+  border: 1px solid #d9e2ef;
+  border-radius: 6px;
+  background: #f4f7fb;
+  color: #1a0dab;
+  font-size: .9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
 .profile-sources {
   display: flex;
   flex-wrap: wrap;
@@ -82,6 +102,10 @@
 
   .profile-header nav {
     justify-content: center;
+  }
+
+  .profile-stat {
+    text-align: center;
   }
 
   .profile-sources {
