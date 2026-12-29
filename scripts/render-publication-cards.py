@@ -73,9 +73,12 @@ def card(record, lang, on_home):
     journal = next(b["label"] for b in local["badges"] if b["kind"] == "journal")
     if url:
         img = record["image"]
-        image_label = ("阅读：" if zh else "Read: ") + title
+        in_press = record["status"] == "accepted"
+        media_url = img["src"] if in_press else url
+        image_label = (("查看原图：" if zh else "View full figure: ") if in_press
+                       else ("阅读：" if zh else "Read: ")) + title
         media = (
-            f'<a class="pc-media-link" href="{escape(url, quote=True)}" target="_blank" rel="noopener" '
+            f'<a class="pc-media-link" href="{escape(media_url, quote=True)}" target="_blank" rel="noopener" '
             f'aria-label="{escape(image_label, quote=True)}">'
             '<picture>'
             f'<source type="image/webp" srcset="{escape(img["srcset"], quote=True)}" '
@@ -98,9 +101,13 @@ def card(record, lang, on_home):
     lines.append('    <div class="pc-badges">' + ' '.join(badge(b) for b in sorted(local["badges"], key=lambda b: order[b["kind"]])) + '</div>')
     actions = []
     if url:
-        label = ("预印本" if zh else "Preprint") if record["status"] == "preprint" else ("阅读原文" if zh else "Article")
+        label = {"accepted": "DOI", "preprint": "预印本" if zh else "Preprint"}.get(
+            record["status"], "阅读原文" if zh else "Article")
         actions.append(link(label, url, "pc-link"))
-        actions.append(link("PDF", record["pdf"], "pc-link pc-pdf pdf-link", download=record.get("download")))
+        if record.get("pdf"):
+            actions.append(link("PDF", record["pdf"], "pc-link pc-pdf pdf-link", download=record.get("download")))
+        elif in_press:
+            actions.append(link("查看原图" if zh else "View figure", img["src"], "pc-link pc-figure"))
     lines.append('    <div class="pc-actions">' + ' '.join(actions) + '</div>')
     lines += [
         '    <details class="pc-details">',

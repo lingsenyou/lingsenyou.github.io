@@ -1,5 +1,84 @@
 [
   {
+    "id": "paper-ehag977",
+    "status": "accepted",
+    "title": "Highlights from the Oriental Congress of Cardiology 2026",
+    "authors": [
+      "Lingsen You",
+      "Li Shen*",
+      "Junbo Ge*"
+    ],
+    "image": {
+      "src": "/ehj-occ-2026-highlights.png",
+      "srcset": "/assets/optimized/ehj-occ-2026-highlights-320.webp 320w, /assets/optimized/ehj-occ-2026-highlights-640.webp 640w",
+      "width": 664,
+      "height": 576
+    },
+    "url": "https://doi.org/10.1093/eurheartj/ehag977",
+    "en": {
+      "alt": "OCC 2026 evidence highlights: six panels summarising 21 studies on coronary intervention, electrophysiology and pacing, structural heart disease, and heart failure and prevention.",
+      "badges": [
+        {
+          "kind": "journal",
+          "label": "European Heart Journal"
+        },
+        {
+          "kind": "if",
+          "label": "IF 45.6",
+          "title": "2025 Journal Impact Factor. Official ESC journal published by Oxford University Press. Cardiac & Cardiovascular Systems rank: 2/237. Source: academic.oup.com/eurheartj/pages/About"
+        },
+        {
+          "kind": "status",
+          "label": "Accepted · In Press"
+        },
+        {
+          "kind": "honor",
+          "label": "2025 World-Class Sci-Tech Journal",
+          "title": "2025 World-Class Sci-Tech Journal"
+        }
+      ],
+      "summaryHtml": "This report highlights 21 studies related to the 2026 Oriental Congress of Cardiology in Shanghai. It covers coronary intervention, electrophysiology and pacing, structural heart disease, and heart failure and prevention.",
+      "citation": "European Heart Journal · CardioPulse · Meeting report",
+      "notesHtml": [
+        "* Corresponding authors: Li Shen and Junbo Ge.",
+        "Oxford University Press · ESC official journal · <a href=\"https://academic.oup.com/eurheartj/pages/About\" rel=\"noopener\" target=\"_blank\" title=\"2025 Journal Impact Factor rank in Cardiac &amp; Cardiovascular Systems\">Cardiovascular rank 2/237</a>",
+        "2025 metrics: 5-year IF 42.2 · JCI 7.96 · CiteScore 35.9. Impact factor rank: Cardiac &amp; Cardiovascular Systems. <a href=\"https://academic.oup.com/eurheartj/pages/About\" rel=\"noopener\" target=\"_blank\">Official OUP source</a>."
+      ],
+      "identifierText": "DOI: 10.1093/eurheartj/ehag977"
+    },
+    "zh": {
+      "alt": "2026年东方心脏病学会议证据亮点：六幅分图概述冠脉介入、电生理与起搏、结构性心脏病、心衰与预防四个领域的21项研究。",
+      "badges": [
+        {
+          "kind": "journal",
+          "label": "European Heart Journal"
+        },
+        {
+          "kind": "if",
+          "label": "IF 45.6",
+          "title": "2025年期刊影响因子。牛津大学出版社出版，ESC官方期刊。心脏与心血管系统学科排名：2/237。来源：OUP期刊官方网站。"
+        },
+        {
+          "kind": "status",
+          "label": "已接收 · 待刊"
+        },
+        {
+          "kind": "honor",
+          "label": "2025世界一流科技期刊",
+          "title": "2025年世界一流科技期刊"
+        }
+      ],
+      "summaryHtml": "本文梳理了2026年5月在上海举行的东方心脏病学会议（OCC）上讨论的研究及相关证据，涵盖冠脉介入、电生理与起搏、结构性心脏病、心衰与预防四个领域，共涉及21项研究。",
+      "citation": "European Heart Journal · CardioPulse · 会议报道",
+      "notesHtml": [
+        "* 共同通讯作者：沈雳、葛均波。",
+        "牛津大学出版社 · 欧洲心脏病学会（ESC）官方期刊 · <a href=\"https://academic.oup.com/eurheartj/pages/About\" rel=\"noopener\" target=\"_blank\" title=\"2025年心脏与心血管系统学科影响因子排名\">心血管学科排名 2/237</a>",
+        "2025年指标：5年影响因子42.2 · JCI 7.96 · CiteScore 35.9。影响因子学科排名：心脏与心血管系统。<a href=\"https://academic.oup.com/eurheartj/pages/About\" rel=\"noopener\" target=\"_blank\">牛津大学出版社官方来源</a>。"
+      ],
+      "identifierText": "DOI: 10.1093/eurheartj/ehag977"
+    }
+  },
+  {
     "id": "paper-gpnmb-restenosis",
     "status": "accepted",
     "title": "Time-resolved single-cell atlas identifies a GPNMB-associated macrophage–smooth muscle remodeling program in late in-stent restenosis",

@@ -18,6 +18,7 @@ from PIL import Image, ImageOps, features
 SITE_ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = SITE_ROOT / "assets" / "optimized"
 PUBLICATION_IMAGES = (
+    "ehj-occ-2026-highlights.png",
     "ehj-occ-20-years-cover.png",
     "trends-molecular-medicine-suitcordance.jpg",
     "paper7.jpg",

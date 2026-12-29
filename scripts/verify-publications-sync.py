@@ -1,4 +1,4 @@
-"""Audit static bilingual publication cards against their pre-redesign Git revision.
+"""Audit static bilingual publication cards against the pre-OCC Highlights revision.
 
 Requires BeautifulSoup and Pillow. Run from any directory; no network or writes.
 """
@@ -17,12 +17,12 @@ BASE = "https://lingsenyou.com"
 ROUTES = ("/", "/publications/", "/zh/", "/zh/publications/")
 ACCEPTED = "paper-gpnmb-restenosis"
 PREPRINT = "paper-2609-14709"
-NEW_ID = "paper-s44325-026-00168-9"
-NEW_DOI = "https://doi.org/10.1038/s44325-026-00168-9"
+NEW_ID = "paper-ehag977"
+NEW_DOI = "https://doi.org/10.1093/eurheartj/ehag977"
 
 
 def drop_new(graph):
-    """Ignore the SAFER paper when comparing the original 12 records with the baseline."""
+    """Compare the pre-existing articles separately from the in-press report."""
     cleaned = []
     for node in json.loads(json.dumps(graph)):
         if node.get("@id") == NEW_DOI:
@@ -100,14 +100,14 @@ def verify_image(media, old, route, old_route, key):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--baseline-ref", default="8717f0d")
+    parser.add_argument("--baseline-ref", default="91fa6db")
     args = parser.parse_args()
     sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
     modified = {u.findtext("{*}loc"): u.findtext("{*}lastmod") for u in sitemap.findall("{*}url")}
     old = {r: load(r, args.baseline_ref) for r in ROUTES}
     expected = {r: old_cards(p) for r, p in old.items()}
     ids = [c["id"] for c in expected["/zh/"]]
-    assert len(ids) == len(set(ids)) == 12 and ids[0] == ACCEPTED and ids[-1] == PREPRINT, ids
+    assert len(ids) == len(set(ids)) == 13 and ids[0] == ACCEPTED and ids[-1] == PREPRINT, ids
     now = {r: load(r) for r in ROUTES}
     for route, page in now.items():
         zh = route.startswith("/zh/")
@@ -115,31 +115,28 @@ def main():
         canonical_english = [c for c in now["/"].select(".pc-list > article.pub-card") if c.get("id") != NEW_ID]
         cards = [c for c in page.select(".pub-list.pc-list > article.pub-card.pub-item") if c.get("id") != NEW_ID]
         shown = [c.get("id") for c in page.select(".pub-list.pc-list > article.pub-card.pub-item")]
-        assert shown[0] == ACCEPTED and shown[-2] == NEW_ID and shown[-1] == PREPRINT and len(shown) == 13, shown
-        assert [c.get("id") for c in cards] == ids, (route, "identity/order")
-        added = page.select_one(f"article#{NEW_ID}")
-        assert added and NEW_DOI in links(added, route), route
-        assert ("Nature Portfolio" if not zh else "Nature 子刊") in added.get_text(), route
-        before_graph, new_graph = graph(old[route]), drop_new(graph(page))
+        assert shown == [NEW_ID, *ids] and shown[-2] == "paper-s44325-026-00168-9", shown
+        added = required(page, f"article#{NEW_ID}", route)
+        assert added["data-status"] == "accepted" and not added.select(".pdf-link"), route
+        assert contents(required(added, ".pc-status", route)) == ("已接收 · 待刊" if zh else "Accepted · In Press"), route
+        assert required(added, ".pc-actions a:not(.pc-figure)", route)["href"] == NEW_DOI, route
+        assert contents(required(added, ".authors", route)) == "Lingsen You, Li Shen*, Junbo Ge*", route
+        figure = required(added, ".pc-figure", route)["href"]
+        assert figure == added.img["src"] == required(added, ".pc-media-link", route)["href"], route
+        verify_image(added.select_one(".pc-media"), added, route, route, NEW_ID)
+        for badge in (".pc-journal", ".pc-if", ".pc-honor"):
+            assert texts(added, badge) == texts(page.select_one("#paper-ehag783"), badge), route
+        current_graph = graph(page)
+        article, = [n for n in current_graph if n.get("@id") == NEW_DOI]
+        assert article["creativeWorkStatus"] == "Accepted" and "datePublished" not in article, route
+        assert article["image"] == absolute(route, figure) and article["headline"] == contents(added.h3), route
+        before_graph, new_graph = graph(old[route]), drop_new(current_graph)
         for record in before_graph:
-            # The old EN JSON-LD had a truncated/incorrect month for Research. The
-            # Chinese record already carried the full date; all four should now agree.
-            if record.get("@id") == "https://doi.org/10.34133/research.0974" and record.get("datePublished") == "2025-01":
-                record["datePublished"] = "2025-10-29"
-            # The homepages now cite their biographical sources separately from
-            # publication cards. Keep these intentional changes narrow and visible.
-            if route == home and record.get("@id") == BASE + home + "#webpage":
-                record["dateModified"] = modified[BASE + home]
-                record["citation"] = [
-                    "https://doi.org/10.1093/eurheartj/ehag783",
-                    "https://shmc.fudan.edu.cn/news/2026/0529/c1893a149384/page.htm",
-                ]
-                intro = required(page, "#physician-profile", route)
-                if intro.name != "section":
-                    intro = intro.find_parent("section")
-                assert intro and set(record["citation"]) <= links(intro, route), route
-            if route == "/zh/" and record.get("@id") == BASE + "/#person":
-                record["jobTitle"] = ["心内科医师" if t == "Physician" else t for t in record["jobTitle"]]
+            if record.get("url") == BASE + route and "dateModified" in record:
+                record["dateModified"] = modified[BASE + route]
+            if route == home and "citation" in record and record.get("@id") == BASE + home + "#webpage":
+                coverage = required(page, 'section[aria-labelledby="related-coverage"]', route)
+                assert set(record["citation"]) <= links(coverage, route), route
         assert before_graph == new_graph, (route, "unrelated JSON-LD changes")
         nodes = {n["@id"]: n for n in new_graph if "@id" in n}
         counters = {"local": 0, "official": 0, "accepted": 0}
@@ -152,12 +149,11 @@ def main():
             body = required(card, ":scope > .pc-body", key)
             media = required(card, ":scope > .pc-media", key)
             child_classes = [n.get("class", [""])[0] for n in body.find_all(recursive=False)]
-            assert child_classes == (["pc-title"] + (["pc-subtitle"] if zh else []) +
-                                     ["pc-authors", "pc-badges", "pc-actions", "pc-details"]), (key, child_classes)
+            assert child_classes == ["pc-title", "pc-authors", "pc-badges", "pc-actions", "pc-details"], (key, child_classes)
             title = required(body, "h3.pc-title", key)
             assert contents(title) in {contents(c.select_one(".pc-title,.pub-title,h3")) for c in (lead, detail)}, (key, "title")
             if zh:
-                assert contents(required(body, ".pc-subtitle[lang=en]", key)) == contents(canonical_english[i].h3), (key, "subtitle")
+                assert contents(required(body, "h3.pc-title[lang=en]", key)) == contents(canonical_english[i].h3), (key, "title")
             folded = required(body, "details.pc-details:not([open])", key)
             assert contents(required(folded, "summary", key)), key
             full = contents(required(folded, ".authors", key))
@@ -221,14 +217,14 @@ def main():
                     assert pdf.get("target") == "_blank" and "noopener" in pdf.get("rel", []), key
                     counters["official"] += 1
             item_uris.append(uri)
-        assert counters == {"local": 7, "official": 4, "accepted": 1}, (route, counters)
+        assert counters == {"local": 8, "official": 4, "accepted": 1}, (route, counters)
         if route == listing:
-            collection = next(n["mainEntity"] for n in new_graph if n["@type"] == "CollectionPage")
+            collection = next(n["mainEntity"] for n in current_graph if n["@type"] == "CollectionPage")
             items = collection["itemListElement"]
-            assert collection["numberOfItems"] == len(items) == 12, route
-            assert [n["position"] for n in items] == list(range(1, 13)), (route, "schema positions")
-            assert [n["item"]["@id"] for n in items] == item_uris, (route, "schema order")
-        print(f"PASS {route}: 12 uniform cards; 7 local PDFs, 4 publisher PDFs, 1 accepted without paper link.")
+            assert collection["numberOfItems"] == len(items) == len(shown), route
+            assert [n["position"] for n in items] == list(range(1, len(shown) + 1)), (route, "schema positions")
+            assert [n["item"]["@id"] for n in items] == [NEW_DOI, *item_uris], (route, "schema order")
+        print(f"PASS {route}: {len(shown)} uniform cards; 8 local PDFs, 4 publisher PDFs, 2 accepted articles.")
 
 
 if __name__ == "__main__":

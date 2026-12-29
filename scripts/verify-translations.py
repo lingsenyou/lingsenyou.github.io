@@ -68,9 +68,9 @@ def page(path, live):
             cards = soup.select(selector)
             english = BeautifulSoup(load(en, live).decode("utf-8"), "html.parser")
             en_cards = english.select(selector)
-            assert len(cards) == len(en_cards) == 13, path
+            assert len(cards) == len(en_cards) == 14, path
             for card, source in zip(cards, en_cards):
-                title = card.select_one(".pc-subtitle[lang=en]")
+                title = card.select_one("h3.pc-title[lang=en]")
                 assert title and title.get_text(strip=True) == source.select_one("h3.pc-title").get_text(strip=True), path
                 assert card["id"] == source["id"], path
                 assert card.get("data-status") == source.get("data-status"), path
